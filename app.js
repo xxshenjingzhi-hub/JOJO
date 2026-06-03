@@ -49,7 +49,7 @@ const practiceBank = {
   equation: {
     name: "简易方程",
     mistakeType: "方程两边没有同时变化",
-    question: "小粤的笔记本有 x 页，又写了 8 页后共有 23 页，x 是多少？",
+    question: "馒头的笔记本有 x 页，又写了 8 页后共有 23 页，x 是多少？",
     options: ["15 页", "16 页", "31 页"],
     correct: "15 页",
     success: "答对了。x + 8 = 23，两边同时减 8，x = 15。",
@@ -172,7 +172,7 @@ addMistake.addEventListener("click", () => {
   const item = document.createElement("article");
   item.innerHTML = `
     <strong>${topic.mistakeType}</strong>
-    <p>${answeredCorrectly ? "已经做对，可以试着把解题过程讲给小粤听。" : topic.warning}</p>
+    <p>${answeredCorrectly ? "已经做对，可以试着把解题过程讲给馒头听。" : topic.warning}</p>
     <span>${topic.name} · 同类题再练 1 道</span>
   `;
   mistakeList.prepend(item);
