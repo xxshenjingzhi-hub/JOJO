@@ -1,17 +1,19 @@
 :root {
-  --bg: #f6faf8;
+  --bg: #fff9f3;
   --surface: #ffffff;
-  --text: #17312c;
-  --muted: #6a7d78;
-  --line: #dce9e5;
-  --green: #1f9a72;
-  --green-dark: #0f7655;
-  --blue: #2077c8;
-  --blue-soft: #e9f3ff;
-  --yellow: #f5bf41;
-  --orange: #e97835;
+  --text: #27313f;
+  --muted: #7a8491;
+  --line: #f2dcca;
+  --green: #22a96f;
+  --green-dark: #148057;
+  --blue: #2684df;
+  --blue-soft: #eaf5ff;
+  --yellow: #ffc857;
+  --orange: #ff9f3f;
+  --pink: #ff8fb0;
+  --pink-soft: #fff0f5;
   --red: #d94b4b;
-  --shadow: 0 18px 45px rgba(33, 82, 71, 0.12);
+  --shadow: 0 18px 45px rgba(128, 77, 55, 0.12);
 }
 
 * {
@@ -21,7 +23,10 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--bg);
+  background:
+    radial-gradient(circle at 4% 92%, rgba(34, 169, 111, 0.18) 0 9%, transparent 10%),
+    radial-gradient(circle at 94% 8%, rgba(255, 143, 176, 0.18) 0 12%, transparent 13%),
+    linear-gradient(180deg, #fffdf8 0%, var(--bg) 100%);
   color: var(--text);
   font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", Arial, sans-serif;
   letter-spacing: 0;
@@ -43,8 +48,9 @@ input {
   flex-direction: column;
   gap: 28px;
   padding: 28px 20px;
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.82);
   border-right: 1px solid var(--line);
+  backdrop-filter: blur(14px);
 }
 
 .brand {
@@ -59,7 +65,7 @@ input {
   height: 44px;
   place-items: center;
   border-radius: 8px;
-  background: var(--green);
+  background: linear-gradient(135deg, var(--green), #71d396);
   color: white;
   font-size: 22px;
   font-weight: 800;
@@ -101,13 +107,13 @@ input {
   height: 24px;
   place-items: center;
   border-radius: 6px;
-  background: #edf6f2;
+  background: #fff2d8;
   color: var(--green-dark);
   font-weight: 800;
 }
 
 .nav-item.active {
-  background: #e9f7f1;
+  background: linear-gradient(90deg, #e9f7f1, #fff0f5);
   color: var(--green-dark);
   font-weight: 700;
 }
@@ -117,7 +123,7 @@ input {
   padding: 16px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: #fbfdfc;
+  background: #fffaf5;
 }
 
 .teacher-note p {
@@ -182,7 +188,7 @@ input {
 
 .dashboard-grid {
   display: grid;
-  grid-template-columns: minmax(250px, 0.9fr) minmax(420px, 1.5fr) minmax(230px, 0.75fr);
+  grid-template-columns: minmax(250px, 0.85fr) minmax(420px, 1.42fr) minmax(270px, 0.9fr);
   gap: 18px;
   align-items: stretch;
 }
@@ -196,7 +202,9 @@ input {
 }
 
 .panel {
+  position: relative;
   padding: 20px;
+  overflow: hidden;
 }
 
 .wide-panel {
@@ -238,8 +246,8 @@ h3 {
 }
 
 .soft-tag {
-  background: #edf6f2;
-  color: var(--green-dark);
+  background: #fff0f5;
+  color: #c34f78;
 }
 
 .status-dot {
@@ -258,7 +266,8 @@ h3 {
   padding: 12px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: #fbfdfc;
+  background: #fffdfa;
+  box-shadow: inset 0 0 0 1px rgba(255, 200, 87, 0.08);
 }
 
 .task-row input {
@@ -280,7 +289,7 @@ h3 {
 
 .lesson-panel {
   display: grid;
-  grid-template-columns: 1fr 260px;
+  grid-template-columns: 1fr 280px;
   gap: 18px;
   overflow: hidden;
 }
@@ -295,7 +304,7 @@ h3 {
   margin: 8px 0 18px;
   padding: 11px 14px;
   border-radius: 8px;
-  background: #fff7dc;
+  background: #fff1cc;
   color: #8a5d00;
   font-size: 18px;
   font-weight: 800;
@@ -307,7 +316,7 @@ h3 {
   justify-content: center;
   min-height: 220px;
   border-radius: 8px;
-  background: linear-gradient(180deg, #f2faf7, #edf7ff);
+  background: linear-gradient(180deg, #fff8ed, #edf7ff);
 }
 
 .lesson-art img {
@@ -317,16 +326,63 @@ h3 {
   border-radius: 8px;
 }
 
+.progress-stack {
+  display: grid;
+}
+
 .progress-panel {
   display: grid;
   align-content: start;
-  gap: 16px;
+  gap: 13px;
+}
+
+.spark {
+  border-radius: 999px;
+  padding: 5px 9px;
+  background: #fff1cc;
+  color: #9b6500;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.helper-card {
+  display: grid;
+  grid-template-columns: 106px 1fr;
+  gap: 10px;
+  align-items: center;
+  min-height: 132px;
+  padding: 10px;
+  border: 1px solid #f5cddd;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #fff7fb, #f0fbf6);
+}
+
+.helper-card img {
+  width: 116px;
+  height: 126px;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 8px;
+}
+
+.helper-card p {
+  margin: 0;
+  color: #5f6775;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.65;
+}
+
+.metric-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
 }
 
 .metric {
   padding: 15px;
   border-radius: 8px;
-  background: #f6faf8;
+  background: #fffaf5;
 }
 
 .metric span,
@@ -351,7 +407,7 @@ h3 {
   height: 92px;
   padding: 12px;
   border-radius: 8px;
-  background: var(--blue-soft);
+  background: linear-gradient(180deg, #eaf5ff, #fff7fb);
 }
 
 .mini-chart span {
@@ -368,10 +424,18 @@ h3 {
 }
 
 .topic-card {
+  cursor: pointer;
   padding: 20px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: white;
+  background: linear-gradient(180deg, #ffffff, #fffaf5);
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.topic-card:hover {
+  transform: translateY(-3px);
+  border-color: #f5cddd;
+  box-shadow: 0 16px 34px rgba(128, 77, 55, 0.12);
 }
 
 .topic-icon {
@@ -381,7 +445,7 @@ h3 {
   margin-bottom: 14px;
   place-items: center;
   border-radius: 8px;
-  background: #edf6f2;
+  background: #fff2d8;
   color: var(--green-dark);
   font-size: 20px;
   font-weight: 900;
@@ -412,7 +476,7 @@ h3 {
   padding: 18px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: #fbfdfc;
+  background: #fffdfa;
   color: var(--text);
   font-size: 18px;
   font-weight: 800;
@@ -443,10 +507,6 @@ h3 {
   border-color: rgba(245, 191, 65, 0.6);
 }
 
-.map-node.locked {
-  opacity: 0.62;
-}
-
 .practice-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 300px;
@@ -458,7 +518,11 @@ h3 {
   height: 260px;
   margin-bottom: 18px;
   border-radius: 8px;
-  background: linear-gradient(180deg, #f7fcfa, #eef7ff);
+  background:
+    linear-gradient(rgba(38, 132, 223, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(38, 132, 223, 0.08) 1px, transparent 1px),
+    linear-gradient(180deg, #fffaf5, #eef7ff);
+  background-size: 28px 28px, 28px 28px, auto;
   overflow: hidden;
 }
 
@@ -516,6 +580,12 @@ h3 {
   color: var(--text);
   font-weight: 800;
   cursor: pointer;
+  transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
+}
+
+.answer-grid button:hover {
+  transform: translateY(-2px);
+  border-color: var(--pink);
 }
 
 .answer-grid button.correct {
@@ -534,7 +604,7 @@ h3 {
   margin-top: 14px;
   padding: 12px;
   border-radius: 8px;
-  background: #f6faf8;
+  background: #fffaf5;
   color: var(--muted);
   line-height: 1.6;
 }
@@ -556,7 +626,7 @@ h3 {
   padding: 18px;
   border: 1px solid var(--line);
   border-radius: 8px;
-  background: #fbfdfc;
+  background: #fffdfa;
 }
 
 .mistake-list p {
@@ -586,6 +656,45 @@ h3 {
   color: var(--green-dark);
   font-size: 32px;
   font-weight: 900;
+}
+
+.practice-tabs {
+  display: flex;
+  gap: 9px;
+  margin: -4px 0 16px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.practice-tabs button {
+  flex: 0 0 auto;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #ffffff;
+  color: #52606d;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.practice-tabs button.active {
+  border-color: rgba(34, 169, 111, 0.52);
+  background: #e9f7f1;
+  color: var(--green-dark);
+}
+
+.task-panel::after,
+.lesson-panel::after,
+.progress-panel::after {
+  content: "☆";
+  position: absolute;
+  right: 16px;
+  bottom: 10px;
+  color: rgba(255, 143, 176, 0.55);
+  font-size: 28px;
+  font-weight: 900;
+  pointer-events: none;
 }
 
 .progress-grid p {

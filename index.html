@@ -13,7 +13,7 @@
           <span class="brand-mark">粤</span>
           <div>
             <strong>粤数小课堂</strong>
-            <small>五年级数学</small>
+            <small>五年级 · 动漫学习伙伴</small>
           </div>
         </div>
         <nav class="nav-list">
@@ -43,7 +43,7 @@
         <header class="topbar">
           <div>
             <h1>今天从一个广东校园花圃开始学数学</h1>
-            <p>完成 20 分钟任务，巩固小数、面积和统计图。</p>
+          <p>完成 20 分钟任务，和小粤一起巩固小数、面积、统计图和方程。</p>
           </div>
           <button class="primary-action" id="startLesson" type="button">开始今日任务</button>
         </header>
@@ -73,6 +73,13 @@
                 <label class="task-row">
                   <input type="checkbox" />
                   <span>
+                    <strong>简易方程</strong>
+                    <small>用天平思路解 x + 8 = 23</small>
+                  </span>
+                </label>
+                <label class="task-row">
+                  <input type="checkbox" />
+                  <span>
                     <strong>错题复习</strong>
                     <small>复习 3 道同类题</small>
                   </span>
@@ -84,56 +91,85 @@
               <div class="lesson-copy">
                 <div class="section-head">
                   <h2>推荐微课</h2>
-                  <span class="status-dot">学习中</span>
+                  <span class="status-dot">预计 8 分钟</span>
                 </div>
                 <h3>校园花圃的面积怎么算？</h3>
                 <p>把平行四边形剪一剪、拼一拼，看它怎样变成长方形。</p>
                 <div class="formula">面积 = 底 × 高</div>
-                <button class="secondary-action" data-view-button="practice" type="button">去练一题</button>
+                <button class="secondary-action" data-view-button="practice" type="button">继续学习</button>
               </div>
               <div class="lesson-art">
                 <img src="./assets/garden-area.png" alt="广东校园花圃平行四边形面积示意图" />
               </div>
             </section>
 
-            <aside class="panel progress-panel">
-              <h2>学习状态</h2>
-              <div class="metric">
-                <span>连续学习</span>
-                <strong id="streakCount">6 天</strong>
-              </div>
-              <div class="metric">
-                <span>错题提醒</span>
-                <strong id="mistakeCount">2 题</strong>
-              </div>
-              <div class="mini-chart" aria-label="本周掌握度图表">
-                <span style="height: 42%"></span>
-                <span style="height: 64%"></span>
-                <span style="height: 58%"></span>
-                <span style="height: 76%"></span>
-                <span style="height: 88%"></span>
-              </div>
+            <aside class="progress-stack">
+              <section class="panel progress-panel">
+                <div class="section-head">
+                  <h2>学习状态</h2>
+                  <span class="spark">小粤陪练</span>
+                </div>
+                <div class="helper-card">
+                  <img src="./assets/anime-helper.png" alt="动漫学习伙伴小粤" />
+                  <p>今天先把“底”和“高”找准，再去挑战方程。</p>
+                </div>
+                <div class="metric-row">
+                  <div class="metric">
+                    <span>连续学习</span>
+                    <strong id="streakCount">6 天</strong>
+                  </div>
+                  <div class="metric">
+                    <span>错题提醒</span>
+                    <strong id="mistakeCount">2 题</strong>
+                  </div>
+                </div>
+                <div class="mini-chart" aria-label="本周掌握度图表">
+                  <span style="height: 42%"></span>
+                  <span style="height: 64%"></span>
+                  <span style="height: 58%"></span>
+                  <span style="height: 76%"></span>
+                  <span style="height: 88%"></span>
+                </div>
+              </section>
             </aside>
           </div>
 
           <section class="topic-strip">
-            <article class="topic-card mastered">
+            <article class="topic-card mastered" data-topic-card="decimal">
               <span class="topic-icon">×</span>
               <h3>小数乘法</h3>
               <p>用早茶菜单和超市价格练计算。</p>
               <strong>已掌握 72%</strong>
             </article>
-            <article class="topic-card active-topic">
+            <article class="topic-card active-topic" data-topic-card="area">
               <span class="topic-icon">▰</span>
               <h3>平行四边形面积</h3>
               <p>拖动图形，理解底和高。</p>
               <strong>学习中 46%</strong>
             </article>
-            <article class="topic-card review">
+            <article class="topic-card review" data-topic-card="line">
               <span class="topic-icon">⌁</span>
               <h3>折线统计图</h3>
               <p>读懂珠江水位变化。</p>
               <strong>待复习 31%</strong>
+            </article>
+            <article class="topic-card" data-topic-card="equation">
+              <span class="topic-icon">x</span>
+              <h3>简易方程</h3>
+              <p>用天平模型理解未知数。</p>
+              <strong>新开放 18%</strong>
+            </article>
+            <article class="topic-card" data-topic-card="volume">
+              <span class="topic-icon">▣</span>
+              <h3>长方体体积</h3>
+              <p>用积木盒子理解体积单位。</p>
+              <strong>新开放 12%</strong>
+            </article>
+            <article class="topic-card" data-topic-card="possibility">
+              <span class="topic-icon">?</span>
+              <h3>可能性</h3>
+              <p>用抽卡游戏理解可能性大小。</p>
+              <strong>预习 9%</strong>
             </article>
           </section>
         </section>
@@ -142,15 +178,15 @@
           <div class="wide-panel">
             <div class="section-head">
               <h2>五年级知识地图</h2>
-              <span class="soft-tag">MVP 首批 3 个知识点</span>
+              <span class="soft-tag">已扩展 6 个知识点</span>
             </div>
             <div class="map-grid">
-              <button class="map-node done" type="button">小数乘法<span>已掌握</span></button>
-              <button class="map-node current" type="button">平行四边形面积<span>学习中</span></button>
-              <button class="map-node review" type="button">折线统计图<span>需复习</span></button>
-              <button class="map-node locked" type="button">简易方程<span>待开放</span></button>
-              <button class="map-node locked" type="button">长方体体积<span>待开放</span></button>
-              <button class="map-node locked" type="button">可能性<span>待开放</span></button>
+              <button class="map-node done" data-topic-card="decimal" type="button">小数乘法<span>已掌握 · 购物计算</span></button>
+              <button class="map-node current" data-topic-card="area" type="button">平行四边形面积<span>学习中 · 图形拆拼</span></button>
+              <button class="map-node review" data-topic-card="line" type="button">折线统计图<span>需复习 · 读变化</span></button>
+              <button class="map-node current" data-topic-card="equation" type="button">简易方程<span>新开放 · 天平模型</span></button>
+              <button class="map-node" data-topic-card="volume" type="button">长方体体积<span>新开放 · 单位体积</span></button>
+              <button class="map-node" data-topic-card="possibility" type="button">可能性<span>预习 · 事件判断</span></button>
             </div>
           </div>
         </section>
@@ -160,28 +196,23 @@
             <section class="panel question-panel">
               <div class="section-head">
                 <h2>练习闯关</h2>
-                <span class="soft-tag">平行四边形面积</span>
+                <span class="soft-tag" id="practiceTopicTag">平行四边形面积</span>
               </div>
+              <div class="practice-tabs" id="practiceTabs" aria-label="选择练习知识点"></div>
               <div class="shape-demo" aria-label="平行四边形拆拼演示">
                 <div class="para-shape"></div>
                 <div class="height-line"></div>
                 <span class="base-label">底 12 米</span>
                 <span class="height-label">高 5 米</span>
               </div>
-              <h3>学校花圃的底是 12 米，高是 5 米，面积是多少平方米？</h3>
+              <h3 id="questionTitle">学校花圃的底是 12 米，高是 5 米，面积是多少平方米？</h3>
               <div class="answer-grid" id="answers">
-                <button type="button" data-answer="48">48 平方米</button>
-                <button type="button" data-answer="60">60 平方米</button>
-                <button type="button" data-answer="72">72 平方米</button>
               </div>
               <div class="feedback" id="feedback">先选择一个答案，系统会给你提示。</div>
             </section>
             <aside class="panel hint-panel">
               <h2>解题提示</h2>
-              <ol>
-                <li>先找到底和高。</li>
-                <li>平行四边形面积 = 底 × 高。</li>
-                <li>12 × 5 = 60。</li>
+              <ol id="hintList">
               </ol>
               <button class="secondary-action" id="addMistake" type="button">加入错题本</button>
             </aside>
@@ -205,6 +236,11 @@
                 <p>计算面积时用垂直的高，不用斜边长度。</p>
                 <span>同类题再练 1 道</span>
               </article>
+              <article>
+                <strong>方程两边没有同时变化</strong>
+                <p>解方程时可以把等号看成天平，两边要保持相等。</p>
+                <span>同类题再练 1 道</span>
+              </article>
             </div>
           </div>
         </section>
@@ -223,13 +259,13 @@
               </article>
               <article>
                 <strong>掌握知识点</strong>
-                <span id="masteredCount">4 个</span>
-                <p>小数乘法表现稳定。</p>
+                <span id="masteredCount">6 个</span>
+                <p>已加入方程、体积和可能性。</p>
               </article>
               <article>
                 <strong>主要错因</strong>
-                <span>单位和高</span>
-                <p>建议复习面积应用题。</p>
+                <span>单位和等量</span>
+                <p>建议复习面积与方程应用题。</p>
               </article>
             </div>
           </div>
